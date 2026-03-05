@@ -1,0 +1,5 @@
+name = "devdrop-web"
+pages_build_output_dir = "dist"
+
+# Add env vars as needed (available in Pages Functions; for Vite build-time vars, use VITE_ prefix)
+[vars]

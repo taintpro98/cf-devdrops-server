@@ -1,0 +1,4 @@
+# Copy to .dev.vars and fill in values for local development
+# .dev.vars is gitignored - never commit secrets
+
+ADMIN_SECRET=your-admin-secret-here

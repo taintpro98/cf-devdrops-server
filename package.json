@@ -1,0 +1,26 @@
+{
+  "name": "devdrop",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler dev -c workers/api-worker/wrangler.toml",
+    "web": "cd devdrop-web && npm run dev",
+    "dev:consumer": "wrangler dev -c workers/event-consumer/wrangler.toml",
+    "dev:cleanup": "wrangler dev -c workers/cleanup-worker/wrangler.toml",
+    "deploy": "npm run deploy:api && npm run deploy:consumer && npm run deploy:cleanup",
+    "deploy:api": "wrangler deploy -c workers/api-worker/wrangler.toml",
+    "deploy:consumer": "wrangler deploy -c workers/event-consumer/wrangler.toml",
+    "deploy:cleanup": "wrangler deploy -c workers/cleanup-worker/wrangler.toml",
+    "db:migrate": "wrangler d1 migrations apply devdrop-db --local -c workers/api-worker/wrangler.toml",
+    "db:migrate:remote": "wrangler d1 migrations apply devdrop-db --remote -c workers/api-worker/wrangler.toml"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20241127.0",
+    "typescript": "^5.3.3",
+    "wrangler": "^3.91.0"
+  },
+  "dependencies": {
+    "@hono/swagger-ui": "^0.6.0",
+    "hono": "^4.6.0"
+  }
+}
